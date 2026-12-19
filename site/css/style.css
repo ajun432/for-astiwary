@@ -1,0 +1,79 @@
+:root {
+  --night: #050505;            /* sama dengan latar video */
+  --ink: #f6ecef;
+  --ink-em: #ffe0ec;
+  --rose: #faa0c8;
+  --line: rgba(255, 200, 222, .55);
+  --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--night); color: var(--ink); }
+body { display: grid; place-items: center; font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+
+/* Panggung berbentuk potret 9:16, sama seperti animasi. Di layar lebar tampil sebagai kolom di tengah. */
+.stage { position: relative; overflow: hidden; width: 100vw; height: 100vh; background: var(--night); }
+@supports (height: 100dvh) { .stage { height: 100dvh; } }
+@media (min-aspect-ratio: 9/16) {
+  .stage { width: calc(100vh * 9 / 16); }
+  @supports (height: 100dvh) { .stage { width: calc(100dvh * 9 / 16); } }
+}
+
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(5, 5, 5, .82), rgba(5, 5, 5, 0) 42%); }
+.veil::after { content: ""; position: absolute; inset: 0; background: rgba(6, 4, 8, .62);
+  opacity: 0; transition: opacity 1.6s ease; }
+.is-open .veil::after { opacity: 1; }
+
+/* Sampul */
+.cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; gap: 1.7rem;
+  padding: 0 1.5rem calc(13vh + env(safe-area-inset-bottom)); transition: opacity .9s ease; }
+.cover.is-gone { opacity: 0; pointer-events: none; }
+.cover-title { margin: 0; font: italic 500 clamp(2.3rem, 9vw, 3.5rem)/1.1 var(--display);
+  color: #fff3f8; text-shadow: 0 2px 26px rgba(0, 0, 0, .8); text-align: center; }
+.open { font: italic 400 1.25rem var(--serif); color: #ffe8f2; background: rgba(10, 6, 10, .45);
+  border: 1px solid var(--line); border-radius: 999px; padding: .7rem 2.3rem; cursor: pointer;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: background .3s, border-color .3s; }
+.open:hover { background: rgba(250, 98, 168, .22); border-color: rgba(255, 200, 222, .9); }
+.open:focus-visible, .music:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Surat */
+.letter { position: absolute; inset: 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain;
+  padding: 16vh 9% 38vh; opacity: 0; transition: opacity 1.2s ease; outline: none;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 226, 237, .25) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 97%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 97%); }
+.is-open .letter { opacity: 1; }
+.sheet { max-width: 34rem; margin: 0 auto; }
+
+.letter-title { margin: 0 0 2.6rem; text-align: center; font: italic 500 2rem/1.2 var(--display); color: var(--rose); }
+.para { display: none; margin: 0 0 1.5em; }
+.para.shown { display: block; }
+.ln { display: none; font-size: 1.2rem; line-height: 1.85; color: var(--ink); text-wrap: pretty;
+  text-shadow: 0 1px 9px rgba(0, 0, 0, .6); }
+.ln em { color: var(--ink-em); }
+.ln strong { color: #fff; font-weight: 600; }
+
+.reveal, .ln { opacity: 0; transform: translateY(10px); transition: opacity 1.2s ease, transform 1.2s ease; }
+.ln.shown, .reveal.shown { display: block; }
+.reveal.on, .ln.on { opacity: 1; transform: none; }
+
+/* Tombol musik kecil */
+.music { position: absolute; z-index: 3; top: max(.9rem, env(safe-area-inset-top)); right: .9rem;
+  width: 2.3rem; height: 2.3rem; padding: 0; display: grid; place-items: center; cursor: pointer;
+  color: #ffe8f2; background: rgba(10, 6, 10, .4); border: 1px solid rgba(255, 200, 222, .45);
+  border-radius: 50%; opacity: .75; transition: opacity .25s; }
+.music:hover, .music:focus-visible { opacity: 1; }
+.music[hidden] { display: none; }
+.music .i-pause { display: none; }
+.music.is-playing .i-play { display: none; }
+.music.is-playing .i-pause { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover, .letter, .veil::after, .reveal, .ln { transition: none; }
+  .reveal, .ln { transform: none; }
+}

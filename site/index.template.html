@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{TITLE}}</title>
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <video id="bg" class="bg" muted playsinline autoplay preload="auto" data-loop-start="4" aria-hidden="true">
+      <source src="assets/video/lily.mp4" type="video/mp4">
+    </video>
+    <div class="veil" aria-hidden="true"></div>
+
+    <section class="cover" id="cover">
+      <h1 class="cover-title">{{TITLE}}</h1>
+      <button class="open" id="open" type="button">Buka Surat</button>
+    </section>
+
+    <article class="letter" id="letter" aria-label="Surat" tabindex="-1" hidden>
+      <div class="sheet">
+        <h2 class="letter-title reveal">{{TITLE}}</h2>
+{{SURAT}}
+      </div>
+    </article>
+
+    <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden>
+      <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+    </button>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
